@@ -1,1 +1,1 @@
-TODO
+[See wikipage Mappings#interactive-conversion-aka-ask-the-user](https://github.com/Ingwersaft/James/wiki/Mappings#interactive-conversion-aka-ask-the-user)
