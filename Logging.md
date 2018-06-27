@@ -1,1 +1,1 @@
-TODO
+James uses slf4j for logging. Plug your preferential logging backend (e.g. logback) and configure the log level of james' logger as you want.
