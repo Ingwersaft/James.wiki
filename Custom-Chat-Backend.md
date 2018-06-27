@@ -9,9 +9,18 @@ Incomingm messages must be send to the `backendToJamesChannel` channel, for outg
 See the [Channel documentation](https://github.com/Kotlin/kotlinx.coroutines/blob/master/coroutines-guide.md#channels) for additional infos.
 
 # incoming payload
-TODO
+This is the object James expects when receiving messages. For a custom `ChatBacken`, you have to translate incoming messages to this format and send it using the `backendToJamesChannel` channel.
+
+* `target: UniqueChatTarget`: This is used to track messages. This is basically the unique identifier to correlate incoming messages with outgoing messages. This is up to the individual chatbackend, e.g. for RocketChat it is the `room / user id`.
+* `username: String?`: Optional username, only usecase inside mapping but James itself doesn't care for this.
+* `text: String`: The actual message received.
+
 # outgoing payload
-TODO
+This is the object James sends out and which you have to handle and send to the actual backend. If you know/store the UniqueChatTarget in your mapping logic, James is able to initiate the conversation.
+
+* `target: UniqueChatTarget`: Conversation identifier, see target @ outgoing payload
+* `text: String`: text to be sent to the target
+* `options: Map<String, String>`: [see](TODO)
 
 # basic example
 ```
