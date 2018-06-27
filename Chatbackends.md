@@ -1,12 +1,12 @@
-TODO
-# Backend specific prerequisites
+Currently James ships with 3 prebuild chat backend implementations: Telegram, Rocketchat and Slack.
 
+# Backend specific prerequisites
 ## Rocketchat
-TODO: chatbot credentials
+You need username and passwort for a bot account.
 ## Telegram
-TODO: chatbot credentials
+[Create a bot here](https://core.telegram.org/bots#3-how-do-i-create-a-bot) and use the token + username.
 ## Slack
-TODO: chatbot credentials
+[See here](https://api.slack.com/bot-users) to create a new bot. James needs the OAuth token to connect to slack.
 
 # chatbackend specific options
 the `send` and `ask` methods support optional options:
