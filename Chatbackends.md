@@ -2,7 +2,7 @@ Currently James ships with 3 prebuild chat backend implementations: Telegram, Ro
 
 # Backend specific prerequisites
 ## Rocketchat
-You need username and passwort for a bot account.
+You need username and passwort for a bot account. [See the docs here.](https://rocket.chat/docs/bots/creating-bot-users/)
 ## Telegram
 [Create a bot here](https://core.telegram.org/bots#3-how-do-i-create-a-bot) and use the token + username.
 ## Slack
