@@ -20,7 +20,7 @@ This is the object James sends out and which you have to handle and send to the 
 
 * `target: UniqueChatTarget`: Conversation identifier, see target @ outgoing payload
 * `text: String`: text to be sent to the target
-* `options: Map<String, String>`: [see](TODO)
+* `options: Map<String, String>`: [see](https://github.com/Ingwersaft/James/wiki/Chatbackends#chatbackend-specific-options)
 
 # basic example
 ```
