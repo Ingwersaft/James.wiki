@@ -1,1 +1,39 @@
+James is coroutine based an uses channels for incoming and outgoing messages.
+# howto
+You have to extend the abstract `ChatBackend` class. Use the `start()` method to setup the connection and prerequisites for connecting to your backend.
+
+Incomingm messages must be send to the `backendToJamesChannel` channel, for outgoing messages, you have to consume the `fromJamesToBackendChannel` channel.
+*The start method must terminate*
+*Failure to consume backendToJamesChannel will block after the channel buffer is full*
+
+See the [Channel documentation](https://github.com/Kotlin/kotlinx.coroutines/blob/master/coroutines-guide.md#channels) for additional infos.
+
+# incoming payload
 TODO
+# outgoing payload
+TODO
+
+# basic example
+```
+class ExampleBackend : ChatBackend() {
+    val someChatBackendFakeClient = TODO("for a real example see the existing chatbackends").apply {
+        onMessageReceive = { payload ->
+            async {// or runBlocking {
+                // this is the incoming channel
+                backendToJamesChannel.send(IncomingPayload(payload.id, payload.username, payload.messageText))
+            }
+        }
+    }
+
+    override suspend fun start() {
+        launch {
+            // fromJamesToBackendChannel.consumeEach blocks indefinitely so it needs to be detached,
+            // otherwise start won't finish
+            fromJamesToBackendChannel.consumeEach {
+                println("received on james-to-backend: $it")
+                // TODO: send to actual chat backend
+            }
+        }
+    }
+}
+```
