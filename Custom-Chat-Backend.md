@@ -8,6 +8,18 @@ Incomingm messages must be send to the `backendToJamesChannel` channel, for outg
 
 See the [Channel documentation](https://github.com/Kotlin/kotlinx.coroutines/blob/master/coroutines-guide.md#channels) for additional infos.
 
+Another thing you have to consider since the adaptation to structured concurrency: `ChatBackend` no implements CoroutineScope, so your custom backend must do so too.
+
+The easiest way to get going is just to reuse `JamesPool`, the dispatcher used by james internally:
+```
+class ExampleBackend : ChatBackend() {
+    private val job = Job()
+    override val coroutineContext: CoroutineContext
+        get() = job + JamesPool
+[...]
+```
+
+
 # incoming payload
 This is the object James expects when receiving messages. For a custom `ChatBacken`, you have to translate incoming messages to this format and send it using the `backendToJamesChannel` channel.
 
@@ -25,6 +37,10 @@ This is the object James sends out and which you have to handle and send to the 
 # basic example
 ```
 class ExampleBackend : ChatBackend() {
+    private val job = Job()
+    override val coroutineContext: CoroutineContext
+        get() = job + JamesPool
+
     val someChatBackendFakeClient = TODO("for a real example see the existing chatbackends").apply {
         onMessageReceive = { payload ->
             async {// or runBlocking {
@@ -34,8 +50,9 @@ class ExampleBackend : ChatBackend() {
         }
     }
 
-    override suspend fun start() {
-        launch {
+    // before 1.0.5 start must be a suspending function
+    override fun start() {
+        launch { // this will stay inside your ExampleBackend CoroutineContext
             // fromJamesToBackendChannel.consumeEach blocks indefinitely so it needs to be detached,
             // otherwise start won't finish
             fromJamesToBackendChannel.consumeEach {
