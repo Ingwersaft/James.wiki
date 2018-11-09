@@ -8,7 +8,7 @@ Incomingm messages must be send to the `backendToJamesChannel` channel, for outg
 
 See the [Channel documentation](https://github.com/Kotlin/kotlinx.coroutines/blob/master/coroutines-guide.md#channels) for additional infos.
 
-Another thing you have to consider since the adaptation to structured concurrency: `ChatBackend` no implements CoroutineScope, so your custom backend must do so too.
+Another thing you have to consider since the adaptation to structured concurrency: `ChatBackend` now implements CoroutineScope, so your custom backend must do so too.
 
 The easiest way to get going is just to reuse `JamesPool`, the dispatcher used by james internally:
 ```
