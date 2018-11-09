@@ -2,7 +2,7 @@ James is coroutine based an uses channels for incoming and outgoing messages.
 # howto
 You have to extend the abstract `ChatBackend` class. Use the `start()` method to setup the connection and prerequisites for connecting to your backend.
 
-Incomingm messages must be send to the `backendToJamesChannel` channel, for outgoing messages, you have to consume the `fromJamesToBackendChannel` channel.
+Incoming messages must be send to the `backendToJamesChannel` channel, for outgoing messages, you have to consume the `fromJamesToBackendChannel` channel.
 *The start method must terminate*
 *Failure to consume backendToJamesChannel will block after the channel buffer is full*
 
@@ -21,7 +21,7 @@ class ExampleBackend : ChatBackend() {
 
 
 # incoming payload
-This is the object James expects when receiving messages. For a custom `ChatBacken`, you have to translate incoming messages to this format and send it using the `backendToJamesChannel` channel.
+This is the object James expects when receiving messages. For a custom `ChatBackend`, you have to translate incoming messages to this format and send it using the `backendToJamesChannel` channel.
 
 * `target: UniqueChatTarget`: This is used to track messages. This is basically the unique identifier to correlate incoming messages with outgoing messages. This is up to the individual chatbackend, e.g. for RocketChat it is the `room / user id`.
 * `username: String?`: Optional username, only usecase inside mapping but James itself doesn't care for this.
